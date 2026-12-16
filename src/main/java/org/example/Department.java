@@ -47,4 +47,14 @@ public class Department {
 
         return true;
     }
+
+    /**
+     * Sets the department name if it is valid.
+     * @param departmentName the input department name
+     */
+    public void setDepartmentName(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentName = Util.toTitleCase(departmentName);
+        }
+    }
 }

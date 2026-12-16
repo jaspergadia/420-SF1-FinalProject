@@ -87,4 +87,29 @@ public class DepartmentTest {
         Assertions.assertNull(department.getDepartmentName());
         Assertions.assertEquals(nextId, Department.getNextId());
     }
+
+    // Setter
+    @Test
+    void testSetDepartmentName_validName() {
+        Department department = new Department("Science");
+        String input = "cOMPUTER sCIENCE";
+        String expected = "Computer Science";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testSetDepartmentName_invalidName() {
+        Department department = new Department("Science");
+        String input = "Science 2";
+        String expected = "Science";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
+    }
 }
