@@ -37,4 +37,50 @@ public class Student {
     public void setStudentName(String studentName) {
         this.studentName = Util.toTitleCase(studentName);
     }
+
+    /**
+     * Converts the student to a string containing the student ID, name and department name.
+     * @return the simplified student string
+     */
+    public String toSimplifiedString() {
+        String departmentName = null;
+        if (department != null) {
+            departmentName = department.getDepartmentName();
+        }
+
+        return String.format("Student{studentId='%s', studentName='%s', departmentName='%s'}",
+                studentId, studentName, departmentName);
+    }
+
+    /**
+     * Checks if two students have the same student ID.
+     * @param object the object to compare
+     * @return true if both students have the same ID, otherwise false
+     */
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) {
+            return true;
+        }
+
+        if (!(object instanceof Student)) {
+            return false;
+        }
+
+        Student student = (Student) object;
+        return studentId != null && studentId.equals(student.studentId);
+    }
+
+    /**
+     * Calculates the hash code based on the student ID.
+     * @return the hash code of the student
+     */
+    @Override
+    public int hashCode() {
+        if (studentId == null) {
+            return 0;
+        }
+
+        return studentId.hashCode();
+    }
 }

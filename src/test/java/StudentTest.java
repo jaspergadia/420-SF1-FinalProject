@@ -47,4 +47,61 @@ public class StudentTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    // Simplified string
+    @Test
+    void testToSimplifiedString() {
+        Student student = new Student("Alex Morgan", Gender.MALE, null, new Department("Science"));
+        String expected = String.format("Student{studentId='%s', studentName='Alex Morgan', departmentName='Science'}",
+                student.getStudentId());
+        String result = student.toSimplifiedString();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToSimplifiedString_nullDepartment() {
+        Student student = new Student("Alex Morgan", Gender.MALE, null, null);
+        String expected = String.format("Student{studentId='%s', studentName='Alex Morgan', departmentName='null'}",
+                student.getStudentId());
+        String result = student.toSimplifiedString();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    // Equality
+    @Test
+    void testEquals_sameId() {
+        Department department = new Department("Science");
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Alex Morgan", Gender.MALE, null, department);
+        student2.setStudentId(student1.getStudentId());
+
+        boolean expected = true;
+        boolean result = student1.equals(student2);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(student1.hashCode(), student2.hashCode());
+    }
+
+    @Test
+    void testEquals_differentId() {
+        Department department = new Department("Science");
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        boolean expected = false;
+        boolean result = student1.equals(student2);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testEquals_nullObject() {
+        Student student = new Student("Alex Morgan", Gender.MALE, null, new Department("Science"));
+        boolean expected = false;
+        boolean result = student.equals(null);
+
+        Assertions.assertEquals(expected, result);
+    }
 }
