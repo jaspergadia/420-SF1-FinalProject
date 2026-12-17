@@ -184,4 +184,69 @@ public class Course {
             }
         }
     }
+
+    /**
+     * Generates a formatted table of student scores and assignment averages.
+     *
+     * @return the formatted scores table
+     */
+    public String getScoresTable() {
+        String message = String.format("Course: %s(%s)%n", courseName, courseId);
+
+        // Table headings
+        message += String.format("%25s", "");
+
+        for (Assignment assignment : assignments) {
+            message += String.format("%15s", assignment.getAssignmentName());
+        }
+
+        message += String.format("%15s%n", "Final Score");
+
+        // Student scores
+        for (int idx = 0; idx < registeredStudents.size(); idx++) {
+            message += String.format("%25s", registeredStudents.get(idx).getStudentName());
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(idx);
+
+                if (score == null) {
+                    message += String.format("%15s", "-");
+                } else {
+                    message += String.format("%15d", score);
+                }
+            }
+
+            Integer finalScore = finalScores.get(idx);
+
+            if (finalScore == null) {
+                message += String.format("%15s%n", "-");
+            } else {
+                message += String.format("%15d%n", finalScore);
+            }
+        }
+
+        // Assignment averages
+        message += String.format("%25s", "Average");
+
+        for (Assignment assignment : assignments) {
+            double avg = assignment.calcAssignmentAvg();
+
+            if (avg == -1) {
+                message += String.format("%15s", "-");
+            } else {
+                message += String.format("%15.0f", avg);
+            }
+        }
+
+        message += String.format("%n");
+
+        return message;
+    }
+
+    /**
+     * Displays the student scores and assignment averages.
+     */
+    public void displayScores() {
+        System.out.print(getScoresTable());
+    }
 }

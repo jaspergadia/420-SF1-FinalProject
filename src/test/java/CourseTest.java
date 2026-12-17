@@ -327,4 +327,48 @@ public class CourseTest {
         Assertions.assertTrue(course.getAssignments().get(0).getScores().isEmpty());
         Assertions.assertTrue(course.getFinalScores().isEmpty());
     }
+
+    // Scores table
+    @Test
+    void testGetScoresTable() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 30.0);
+        course.addAssignment("Exam 1", 70.0);
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+        course.getFinalScores().set(0, 87);
+
+        String expected = String.format("Course: Programming 1(%s)%n", course.getCourseId());
+        expected += String.format("%25s%15s%15s%15s%n", "", "Assignment 1", "Exam 1", "Final Score");
+        expected += String.format("%25s%15d%15d%15d%n", "Alex Morgan", 80, 90, 87);
+        expected += String.format("%25s%15d%15d%n", "Average", 80, 90);
+
+        String result = course.getScoresTable();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testGetScoresTable_nullScores() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        course.registerStudent(student);
+
+        String expected = String.format("Course: Programming 1(%s)%n", course.getCourseId());
+        expected += String.format("%25s%15s%15s%n", "", "Assignment 1", "Final Score");
+        expected += String.format("%25s%15s%15s%n", "Alex Morgan", "-", "-");
+        expected += String.format("%25s%15s%n", "Average", "-");
+
+        String result = course.getScoresTable();
+
+        Assertions.assertEquals(expected, result);
+    }
 }
