@@ -186,4 +186,145 @@ public class CourseTest {
         Assertions.assertEquals(1, course.getAssignments().get(0).getScores().size());
         Assertions.assertEquals(1, course.getFinalScores().size());
     }
+
+    // Student weighted averages
+    @Test
+    void testCalcStudentsAverage() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Emma Lee", Gender.FEMALE, null, department);
+
+        course.addAssignment("Assignment 1", 30.0);
+        course.addAssignment("Exam 1", 70.0);
+
+        course.registerStudent(student1);
+        course.registerStudent(student2);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+        course.getAssignments().get(0).getScores().set(1, 90);
+        course.getAssignments().get(1).getScores().set(1, 80);
+
+        int[] expected = {87, 83};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_rounding() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 50.0);
+        course.addAssignment("Exam 1", 50.0);
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 85);
+
+        int[] expected = {83};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_nullScore() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        course.registerStudent(student);
+
+        int[] expected = {-1};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void testCalcStudentsAverage_invalidWeight() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 50.0);
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+
+        int[] expected = {-1};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    // Score generation
+    @Test
+    void testGenerateScores() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Emma Lee", Gender.FEMALE, null, department);
+
+        course.addAssignment("Assignment 1", 30.0);
+        course.addAssignment("Exam 1", 70.0);
+
+        course.registerStudent(student1);
+        course.registerStudent(student2);
+
+        course.generateScores();
+
+        for (Assignment assignment : course.getAssignments()) {
+            Assertions.assertEquals(2, assignment.getScores().size());
+
+            for (Integer score : assignment.getScores()) {
+                Assertions.assertNotNull(score);
+                Assertions.assertTrue(score >= 0 && score <= 100);
+            }
+        }
+
+        Assertions.assertEquals(2, course.getFinalScores().size());
+
+        for (int idx = 0; idx < course.getRegisteredStudents().size(); idx++) {
+            int score1 = course.getAssignments().get(0).getScores().get(idx);
+            int score2 = course.getAssignments().get(1).getScores().get(idx);
+
+            int expected = (int) Math.round(score1 * 0.3 + score2 * 0.7);
+            int result = course.getFinalScores().get(idx);
+
+            Assertions.assertEquals(expected, result);
+        }
+    }
+
+    @Test
+    void testGenerateScores_invalidWeight() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 50.0);
+        course.registerStudent(student);
+
+        course.generateScores();
+
+        Assertions.assertNotNull(course.getAssignments().get(0).getScores().get(0));
+        Assertions.assertNull(course.getFinalScores().get(0));
+    }
+
+    @Test
+    void testGenerateScores_noStudents() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+
+        course.addAssignment("Assignment 1", 100.0);
+
+        course.generateScores();
+
+        Assertions.assertTrue(course.getAssignments().get(0).getScores().isEmpty());
+        Assertions.assertTrue(course.getFinalScores().isEmpty());
+    }
 }

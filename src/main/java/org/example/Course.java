@@ -132,4 +132,56 @@ public class Course {
         finalScores.add(null);
         return true;
     }
+
+    /**
+     * Calculates the weighted average score of each registered student.
+     *
+     * @return an array containing the weighted averages of all students
+     */
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int idx = 0; idx < registeredStudents.size(); idx++) {
+            double sum = 0;
+            boolean valid = isAssignmentWeightValid();
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(idx);
+
+                if (score == null) {
+                    valid = false;
+                    break;
+                }
+
+                sum += score * assignment.getWeight() / 100;
+            }
+
+            if (valid) {
+                averages[idx] = (int) Math.round(sum);
+            } else {
+                averages[idx] = -1;
+            }
+        }
+
+        return averages;
+    }
+
+    /**
+     * Generates random assignment scores and calculates each student's final score.
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+
+        for (int idx = 0; idx < averages.length; idx++) {
+            if (averages[idx] == -1) {
+                finalScores.set(idx, null);
+            } else {
+                finalScores.set(idx, averages[idx]);
+            }
+        }
+    }
 }
