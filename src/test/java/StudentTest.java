@@ -1,8 +1,4 @@
-import org.example.Address;
-import org.example.Department;
-import org.example.Gender;
-import org.example.Province;
-import org.example.Student;
+import org.example.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -103,5 +99,87 @@ public class StudentTest {
         boolean result = student.equals(null);
 
         Assertions.assertEquals(expected, result);
+    }
+
+    // Course registration
+    @Test
+    void testRegisterCourse() {
+        Department department = new Department("Science");
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+        Course course = new Course("Programming 1", 2.5, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+
+        boolean expected = true;
+        boolean result = student.registerCourse(course);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(course, student.getRegisteredCourses().get(0));
+        Assertions.assertEquals(student, course.getRegisteredStudents().get(0));
+        Assertions.assertNull(course.getAssignments().get(0).getScores().get(0));
+        Assertions.assertNull(course.getFinalScores().get(0));
+    }
+
+    @Test
+    void testRegisterCourse_duplicateCourse() {
+        Department department = new Department("Science");
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+        Course course = new Course("Programming 1", 2.5, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        student.registerCourse(course);
+
+        boolean expected = false;
+        boolean result = student.registerCourse(course);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, student.getRegisteredCourses().size());
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+        Assertions.assertEquals(1, course.getAssignments().get(0).getScores().size());
+        Assertions.assertEquals(1, course.getFinalScores().size());
+    }
+
+    // Course dropping
+    @Test
+    void testDropCourse() {
+        Department department = new Department("Science");
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Emma Lee", Gender.FEMALE, null, department);
+        Course course = new Course("Programming 1", 2.5, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        student1.registerCourse(course);
+        student2.registerCourse(course);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(0).getScores().set(1, 90);
+        course.getFinalScores().set(0, 80);
+        course.getFinalScores().set(1, 90);
+
+        boolean expected = true;
+        boolean result = student1.dropCourse(course);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertTrue(student1.getRegisteredCourses().isEmpty());
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+        Assertions.assertEquals(student2, course.getRegisteredStudents().get(0));
+        Assertions.assertEquals(1, course.getAssignments().get(0).getScores().size());
+        Assertions.assertEquals(1, course.getFinalScores().size());
+        Assertions.assertEquals(90, course.getAssignments().get(0).getScores().get(0));
+        Assertions.assertEquals(90, course.getFinalScores().get(0));
+    }
+
+    @Test
+    void testDropCourse_notRegistered() {
+        Department department = new Department("Science");
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+        Course course = new Course("Programming 1", 2.5, department);
+
+        boolean expected = false;
+        boolean result = student.dropCourse(course);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertTrue(student.getRegisteredCourses().isEmpty());
+        Assertions.assertTrue(course.getRegisteredStudents().isEmpty());
     }
 }

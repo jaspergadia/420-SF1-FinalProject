@@ -147,4 +147,43 @@ public class CourseTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    // Student registration
+    @Test
+    void testRegisterStudent() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 40.0);
+        course.addAssignment("Exam 1", 60.0);
+
+        boolean expected = true;
+        boolean result = course.registerStudent(student);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+        Assertions.assertEquals(student, course.getRegisteredStudents().get(0));
+        Assertions.assertNull(course.getAssignments().get(0).getScores().get(0));
+        Assertions.assertNull(course.getAssignments().get(1).getScores().get(0));
+        Assertions.assertNull(course.getFinalScores().get(0));
+    }
+
+    @Test
+    void testRegisterStudent_duplicateStudent() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        course.registerStudent(student);
+
+        boolean expected = false;
+        boolean result = course.registerStudent(student);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, course.getRegisteredStudents().size());
+        Assertions.assertEquals(1, course.getAssignments().get(0).getScores().size());
+        Assertions.assertEquals(1, course.getFinalScores().size());
+    }
 }

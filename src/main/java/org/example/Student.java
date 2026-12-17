@@ -32,6 +32,7 @@ public class Student {
 
     /**
      * Sets the student name in title case.
+     *
      * @param studentName the input student name
      */
     public void setStudentName(String studentName) {
@@ -40,6 +41,7 @@ public class Student {
 
     /**
      * Converts the student to a string containing the student ID, name and department name.
+     *
      * @return the simplified student string
      */
     public String toSimplifiedString() {
@@ -54,6 +56,7 @@ public class Student {
 
     /**
      * Checks if two students have the same student ID.
+     *
      * @param object the object to compare
      * @return true if both students have the same ID, otherwise false
      */
@@ -73,6 +76,7 @@ public class Student {
 
     /**
      * Calculates the hash code based on the student ID.
+     *
      * @return the hash code of the student
      */
     @Override
@@ -82,5 +86,47 @@ public class Student {
         }
 
         return studentId.hashCode();
+    }
+
+    /**
+     * Registers the student in a course.
+     *
+     * @param course the course to register
+     * @return true if registered successfully, otherwise false
+     */
+    public boolean registerCourse(Course course) {
+        if (registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.add(course);
+        course.registerStudent(this);
+
+        return true;
+    }
+
+    /**
+     * Drops a registered course and removes the student's scores from it.
+     *
+     * @param course the course to drop
+     * @return true if dropped successfully, otherwise false
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+
+        int idx = course.getRegisteredStudents().indexOf(this);
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(idx);
+
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().remove(idx);
+        }
+
+        course.getFinalScores().remove(idx);
+
+        return true;
     }
 }

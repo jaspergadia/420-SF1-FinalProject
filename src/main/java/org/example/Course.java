@@ -34,6 +34,7 @@ public class Course {
 
     /**
      * Sets the course name in title case.
+     *
      * @param courseName the input course name
      */
     public void setCourseName(String courseName) {
@@ -42,6 +43,7 @@ public class Course {
 
     /**
      * Checks if two courses have the same course ID.
+     *
      * @param object the object to compare
      * @return true if both courses have the same ID, otherwise false
      */
@@ -61,6 +63,7 @@ public class Course {
 
     /**
      * Calculates the hash code based on the course ID.
+     *
      * @return the hash code of the course
      */
     @Override
@@ -74,6 +77,7 @@ public class Course {
 
     /**
      * Checks if the sum of all assignment weights is equal to 100.
+     *
      * @return true if the total weight is 100, otherwise false
      */
     public boolean isAssignmentWeightValid() {
@@ -88,8 +92,9 @@ public class Course {
 
     /**
      * Adds a new assignment with an empty score for each registered student.
+     *
      * @param assignmentName the name of the assignment
-     * @param weight the weight of the assignment
+     * @param weight         the weight of the assignment
      * @return true after adding the assignment
      */
     public boolean addAssignment(String assignmentName, double weight) {
@@ -104,6 +109,27 @@ public class Course {
         }
 
         assignments.add(assignment);
+        return true;
+    }
+
+    /**
+     * Registers a student and initializes their assignment and final scores.
+     *
+     * @param student the student to register
+     * @return true if registered successfully, otherwise false
+     */
+    public boolean registerStudent(Student student) {
+        if (registeredStudents.contains(student)) {
+            return false;
+        }
+
+        registeredStudents.add(student);
+
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+
+        finalScores.add(null);
         return true;
     }
 }
