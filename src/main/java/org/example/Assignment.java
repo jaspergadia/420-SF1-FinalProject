@@ -4,6 +4,7 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 @Getter
 public class Assignment {
@@ -43,6 +44,32 @@ public class Assignment {
         }
 
         return sum / count;
+    }
+
+    /**
+     * Generates a random score for each student based on the given score ranges.
+     */
+    public void generateRandomScore() {
+        Random random = new Random();
+
+        for (int i = 0; i < scores.size(); i++) {
+            int num = random.nextInt(0, 11);
+            int score;
+
+            if (num == 0) {
+                score = random.nextInt(0, 60);
+            } else if (num <= 2) {
+                score = random.nextInt(60, 70);
+            } else if (num <= 4) {
+                score = random.nextInt(70, 80);
+            } else if (num <= 8) {
+                score = random.nextInt(80, 90);
+            } else {
+                score = random.nextInt(90, 101);
+            }
+
+            scores.set(i, score);
+        }
     }
 
     /**

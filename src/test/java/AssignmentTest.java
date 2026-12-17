@@ -70,6 +70,37 @@ public class AssignmentTest {
         Assertions.assertEquals(expected, result, 0.0001);
     }
 
+    // Random score generation
+    @Test
+    void testGenerateRandomScore_validScores() {
+        Assignment assignment = new Assignment("Assignment 1", 20.0);
+        for (int i = 0; i < 20; i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignment.generateRandomScore();
+
+        Assertions.assertEquals(20, assignment.getScores().size());
+
+        for (Integer score : assignment.getScores()) {
+            boolean expected = true;
+            boolean result = score != null && score >= 0 && score <= 100;
+
+            Assertions.assertEquals(expected, result);
+        }
+    }
+
+    @Test
+    void testGenerateRandomScore_emptyScores() {
+        Assignment assignment = new Assignment("Assignment 1", 20.0);
+
+        assignment.generateRandomScore();
+        int expected = 0;
+        int result = assignment.getScores().size();
+
+        Assertions.assertEquals(expected, result);
+    }
+
     // String conversion
     @Test
     void testToString() {
