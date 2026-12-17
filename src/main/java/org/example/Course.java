@@ -71,4 +71,39 @@ public class Course {
 
         return courseId.hashCode();
     }
+
+    /**
+     * Checks if the sum of all assignment weights is equal to 100.
+     * @return true if the total weight is 100, otherwise false
+     */
+    public boolean isAssignmentWeightValid() {
+        double sum = 0;
+
+        for (Assignment assignment : assignments) {
+            sum += assignment.getWeight();
+        }
+
+        return Math.abs(sum - 100) < 0.00001;
+    }
+
+    /**
+     * Adds a new assignment with an empty score for each registered student.
+     * @param assignmentName the name of the assignment
+     * @param weight the weight of the assignment
+     * @return true after adding the assignment
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        for (int i = 0; i < finalScores.size(); i++) {
+            finalScores.set(i, null);
+        }
+
+        assignments.add(assignment);
+        return true;
+    }
 }

@@ -1,5 +1,4 @@
-import org.example.Course;
-import org.example.Department;
+import org.example.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -68,6 +67,83 @@ public class CourseTest {
 
         boolean expected = false;
         boolean result = course1.equals(course2);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    // Assignment addition
+    @Test
+    void testAddAssignment() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+        boolean expected = true;
+        boolean result = course.addAssignment("Assignment 1", 20.0);
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(1, course.getAssignments().size());
+        Assertions.assertEquals("Assignment 1", course.getAssignments().get(0).getAssignmentName());
+        Assertions.assertEquals(20.0, course.getAssignments().get(0).getWeight(), 0.0001);
+        Assertions.assertEquals(0, course.getAssignments().get(0).getScores().size());
+    }
+
+    @Test
+    void testAddAssignment_registeredStudents() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student1 = new Student("Alex Morgan", Gender.MALE, null, department);
+        Student student2 = new Student("Emma Lee", Gender.FEMALE, null, department);
+        course.getRegisteredStudents().add(student1);
+        course.getRegisteredStudents().add(student2);
+        course.getFinalScores().add(80);
+        course.getFinalScores().add(90);
+
+        course.addAssignment("Assignment 1", 20.0);
+        Assignment assignment = course.getAssignments().get(0);
+
+        Assertions.assertEquals(2, assignment.getScores().size());
+        Assertions.assertEquals(null, assignment.getScores().get(0));
+        Assertions.assertEquals(null, assignment.getScores().get(1));
+        Assertions.assertEquals(null, course.getFinalScores().get(0));
+        Assertions.assertEquals(null, course.getFinalScores().get(1));
+    }
+
+    // Assignment weight validation
+    @Test
+    void testIsAssignmentWeightValid_validWeight() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+        course.addAssignment("Assignment 1", 30.0);
+        course.addAssignment("Exam 1", 70.0);
+        boolean expected = true;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testIsAssignmentWeightValid_below100() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+        course.addAssignment("Assignment 1", 20.0);
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testIsAssignmentWeightValid_above100() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+        course.addAssignment("Assignment 1", 60.0);
+        course.addAssignment("Exam 1", 50.0);
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testIsAssignmentWeightValid_emptyAssignments() {
+        Course course = new Course("Programming 1", 2.5, new Department("Science"));
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
 
         Assertions.assertEquals(expected, result);
     }
