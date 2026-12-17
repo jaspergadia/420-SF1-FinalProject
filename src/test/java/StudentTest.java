@@ -182,4 +182,36 @@ public class StudentTest {
         Assertions.assertTrue(student.getRegisteredCourses().isEmpty());
         Assertions.assertTrue(course.getRegisteredStudents().isEmpty());
     }
+
+    // String representation
+    @Test
+    void testToString() {
+        Department department = new Department("Science");
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+        Course course = new Course("Programming 1", 2.5, department);
+
+        student.registerCourse(course);
+
+        String expected = String.format(
+                "Student{studentId='%s', studentName='Alex Morgan', gender=MALE, address=null, department=%s, registeredCourses=[Course{courseId='%s', courseName='Programming 1', departmentName='Science'}]}",
+                student.getStudentId(), department, course.getCourseId());
+
+        String result = student.toString();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToString_noRegisteredCourses() {
+        Department department = new Department("Science");
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        String expected = String.format(
+                "Student{studentId='%s', studentName='Alex Morgan', gender=MALE, address=null, department=%s, registeredCourses=[]}",
+                student.getStudentId(), department);
+
+        String result = student.toString();
+
+        Assertions.assertEquals(expected, result);
+    }
 }

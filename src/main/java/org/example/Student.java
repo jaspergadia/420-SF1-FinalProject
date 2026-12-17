@@ -129,4 +129,36 @@ public class Student {
 
         return true;
     }
+
+    /**
+     * Converts the student to a string containing their information and registered courses.
+     *
+     * @return the student string
+     */
+    @Override
+    public String toString() {
+        String message = String.format(
+                "Student{studentId='%s', studentName='%s', gender=%s, address=%s, department=%s, registeredCourses=[",
+                studentId, studentName, gender, address, department);
+
+        for (int idx = 0; idx < registeredCourses.size(); idx++) {
+            Course course = registeredCourses.get(idx);
+            String departmentName = null;
+
+            if (course.getDepartment() != null) {
+                departmentName = course.getDepartment().getDepartmentName();
+            }
+
+            message += String.format("Course{courseId='%s', courseName='%s', departmentName='%s'}",
+                    course.getCourseId(), course.getCourseName(), departmentName);
+
+            if (idx < registeredCourses.size() - 1) {
+                message += ", ";
+            }
+        }
+
+        message += "]}";
+
+        return message;
+    }
 }

@@ -371,4 +371,51 @@ public class CourseTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    // String representation
+    @Test
+    void testToSimplifiedString() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+
+        String expected = String.format(
+                "Course{courseId='%s', courseName='Programming 1', credits=2.5, departmentName='Science'}",
+                course.getCourseId());
+
+        String result = course.toSimplifiedString();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToString() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+        Student student = new Student("Alex Morgan", Gender.MALE, null, department);
+
+        course.addAssignment("Assignment 1", 100.0);
+        course.registerStudent(student);
+
+        String expected = String.format(
+                "Course{courseId='%s', courseName='Programming 1', credits=2.5, departmentName='Science', assignments=%s, registeredStudents=[%s]}%nAssignment weight valid: true",
+                course.getCourseId(), course.getAssignments(), student.toSimplifiedString());
+
+        String result = course.toString();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToString_invalidWeight() {
+        Department department = new Department("Science");
+        Course course = new Course("Programming 1", 2.5, department);
+
+        String expected = String.format(
+                "Course{courseId='%s', courseName='Programming 1', credits=2.5, departmentName='Science', assignments=[], registeredStudents=[]}%nAssignment weight valid: false",
+                course.getCourseId());
+
+        String result = course.toString();
+
+        Assertions.assertEquals(expected, result);
+    }
 }

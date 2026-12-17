@@ -249,4 +249,52 @@ public class Course {
     public void displayScores() {
         System.out.print(getScoresTable());
     }
+
+    /**
+     * Converts the course to a string containing its ID, name, credits and department name.
+     *
+     * @return the simplified course string
+     */
+    public String toSimplifiedString() {
+        String departmentName = null;
+
+        if (department != null) {
+            departmentName = department.getDepartmentName();
+        }
+
+        return String.format("Course{courseId='%s', courseName='%s', credits=%s, departmentName='%s'}",
+                courseId, courseName, credits, departmentName);
+    }
+
+    /**
+     * Converts the course to a string containing its information, assignments,
+     * registered students and assignment weight validity.
+     *
+     * @return the course string
+     */
+    @Override
+    public String toString() {
+        String departmentName = null;
+
+        if (department != null) {
+            departmentName = department.getDepartmentName();
+        }
+
+        String message = String.format(
+                "Course{courseId='%s', courseName='%s', credits=%s, departmentName='%s', assignments=%s, registeredStudents=[",
+                courseId, courseName, credits, departmentName, assignments);
+
+        for (int idx = 0; idx < registeredStudents.size(); idx++) {
+            message += registeredStudents.get(idx).toSimplifiedString();
+
+            if (idx < registeredStudents.size() - 1) {
+                message += ", ";
+            }
+        }
+
+        message += "]}";
+        message += String.format("%nAssignment weight valid: %s", isAssignmentWeightValid());
+
+        return message;
+    }
 }
